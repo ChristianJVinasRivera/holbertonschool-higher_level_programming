@@ -8,10 +8,12 @@
     <h1>My Flask App</h1>
   </div>
   <nav>
-    {% for route, label in [('/', 'Home'), ('/about', 'About'), ('/contact', 'Contact'), ('/items', 'Items'), ('/products', 'Products')] %}
-      {% if route in routes %}
-        <a href="{{ route }}{% if route == '/products' %}?source=json{% endif %}"{% if request.path == route %} aria-current="page"{% endif %}>{{ label }}</a>
-      {% endif %}
-    {% endfor %}
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    {% if '/items' in routes %}<a href="/items">Items</a>{% endif %}
+    {% if '/products' in routes %}
+      <a href="/products?source=json">Products</a>
+    {% endif %}
   </nav>
 </header>

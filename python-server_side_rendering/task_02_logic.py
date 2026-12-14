@@ -12,7 +12,11 @@ def items():
     """Read the list anew on every request."""
     try:
         with (ROOT / 'items.json').open(encoding='utf-8') as file:
-            values = json.load(file)['items']
+            raw = file.read().strip()
+        data = json.loads(raw) if raw else []
+        values = data.get('items', []) if isinstance(data, dict) else data
+        if values is None:
+            values = []
         if not isinstance(values, list):
             raise ValueError
     except (OSError, ValueError, KeyError, TypeError):
