@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Items List</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% include 'header.html' %}
+<main>
+<small>02 / JSON</small>
+<h1>Items List</h1>
+{% if error %}
+  <p class="alert">{{ error }}</p>
+{% elif items %}
+  <ul>
+    {% for item in items %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No items found</p>
+{% endif %}
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

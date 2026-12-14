@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% include 'header.html' %}
+<main>
+<small>03–04 / Data sources</small>
+<h1>Products</h1>
+<div class="filters">
+  {% for key in sources %}
+    <a href="/products?source={{ key }}"{% if key == source %} aria-current="page"{% endif %}>{{ 'SQLite' if key == 'sql' else key|upper }}</a>
+  {% endfor %}
+</div>
+{% if error %}
+  <p class="alert">{{ error }}</p>
+{% else %}
+  <table>
+    <thead><tr><th>Name</th><th>Category</th><th>Price</th></tr></thead>
+    <tbody>
+      {% for product in products %}
+        <tr>
+          <td>{{ product.name }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.price }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+</main>
+{% include 'footer.html' %}
+</body>
+</html>
